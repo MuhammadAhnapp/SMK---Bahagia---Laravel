@@ -1,0 +1,62 @@
+/* ppdb.css - gaya khusus PPDB & admin (memakai variabel dari style.css) */
+.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.step{counter-increment:s;background:#fff;border:1px solid #e5e9f0;border-top:4px solid var(--gold);border-radius:.9rem;padding:1rem}
+.step::before{content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-weight:600;margin-bottom:.5rem}
+fieldset legend{float:none;font-family:'Poppins',sans-serif;color:var(--navy);margin-bottom:1rem}
+.receipt-no{font-family:'Poppins',sans-serif;font-size:1.6rem;color:var(--navy);font-weight:700}
+.receipt th{width:40%;font-weight:500;color:#6b7280}
+/* Admin */
+.auth-body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:1rem}
+.auth-card{width:100%;max-width:420px}
+.admin-bar{background:var(--navy);color:#fff;padding:.75rem 0}
+.stat{background:#fff;border:1px solid #e5e9f0;border-left:5px solid var(--navy);border-radius:.75rem;padding:1rem;font-size:.9rem}
+.stat span{display:block;font-family:'Poppins',sans-serif;font-size:1.8rem;font-weight:700;color:var(--navy)}
+.st-wait{border-left-color:var(--gold)}.st-ok{border-left-color:#198754}.st-no{border-left-color:#dc3545}
+.bar-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.4rem;font-size:.9rem}
+.bar-row .lbl{flex:0 0 160px}.bar-row .progress{flex:1;height:.9rem}.bar-row .progress-bar{background:var(--navy)}
+/* Gelombang */
+.gelombang .gel-harga{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--navy)}
+.gelombang.gel-aktif{border:2px solid #198754}
+/* Lembar daftar ulang (layar) */
+.print-sheet{background:#fff;border:1px solid #cfd8e6;border-radius:.5rem;padding:1.5rem}
+.sheet-head{display:flex;align-items:center;gap:.75rem;border-bottom:3px solid var(--navy);padding-bottom:.5rem}
+.sheet-school{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.3rem;color:var(--navy)}
+.sheet-addr{font-size:.8rem;color:#4b5563}
+.sheet-title{font-size:1.05rem;text-align:center;margin:.75rem 0}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.5rem}
+.sheet-foto{width:3cm;height:4cm;border:1px solid #9ca3af;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:.8rem;overflow:hidden;flex:none}
+.sheet-foto img{width:100%;height:100%;object-fit:cover}
+.sheet-cols{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem}
+.sheet-tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.sheet-tbl caption{caption-side:top;font-weight:700;color:var(--navy);padding:.25rem 0;font-family:'Poppins',sans-serif}
+.sheet-tbl th,.sheet-tbl td{border:1px solid #d1d5db;padding:.2rem .4rem;vertical-align:top}
+.sheet-tbl th{width:38%;font-weight:600;background:#f3f4f6}
+.sheet-note{font-size:.8rem;margin:.75rem 0 0;text-align:center}
+@media(max-width:767px){.sheet-cols{grid-template-columns:1fr}}
+
+/* Cetak: hanya lembar daftar ulang, 1 halaman A4 */
+@page{size:A4;margin:12mm}
+@media print{
+  /* Sembunyikan semua selain lembar daftar ulang (display:none agar tidak memakan halaman) */
+  body>*:not(main){display:none!important}
+  main>*:not(#daftar){display:none!important}
+  #daftar{padding:0!important;background:#fff!important}
+  #daftar .sec-head,#formPpdb{display:none!important}
+  #daftar .container{max-width:none;padding:0}
+  .no-print{display:none!important}
+  .print-sheet{border:0;padding:0;font-size:10pt}
+  .sheet-cols{grid-template-columns:1fr 1fr!important}
+  .sheet-tbl{font-size:9pt;break-inside:avoid}
+  .sheet-title{font-size:12pt}
+  .receipt-no{font-size:14pt}
+  .print-sheet,.print-sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* Tombol upload berbahasa Indonesia (menggantikan "Choose file / No file chosen" bawaan browser) */
+.file-wrap{position:relative}
+.file-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;padding:0;border:0}
+.file-ui{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px solid #ced4da;border-radius:.5rem;padding:.4rem .6rem;background:#fff}
+.file-name{font-size:.9rem;color:#6b7280;word-break:break-all}
+.file-ui.terpilih .file-name{color:#1f2937}
+.file-native.is-invalid+.file-ui{border-color:#dc3545}
+.file-native.is-valid+.file-ui{border-color:#198754}
