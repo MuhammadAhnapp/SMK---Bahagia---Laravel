@@ -8,7 +8,7 @@
   <section class="section">
     <div class="container" style="max-width: 640px">
       <div class="card"><div class="card-body p-4">
-        <p class="small text-muted">Masukkan nomor pendaftaran (contoh: PPDB-2026-0001) dan tanggal lahir siswa sesuai formulir.</p>
+        <p class="small text-muted">Masukkan nomor pendaftaran (contoh: PPDB-{{ \App\Models\Setting::regYear() }}-0001) dan tanggal lahir siswa sesuai formulir.</p>
         <form method="post" action="{{ route('ppdb.status.check') }}">
           @csrf
           <div class="mb-3">

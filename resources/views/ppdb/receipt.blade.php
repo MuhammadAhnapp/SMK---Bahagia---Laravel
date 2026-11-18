@@ -7,7 +7,7 @@
   <section class="section bg-soft" id="daftar">
     <div class="container" style="max-width: 900px">
       <div class="alert alert-success no-print" role="status">
-        <strong>Pendaftaran berhasil.</strong> Tekan tombol "Download daftar ulang" untuk menyimpan lembar pendaftaran (PDF),
+        <strong>Pendaftaran berhasil.</strong> Tekan tombol "Download bukti pendaftaran" untuk menyimpan lembar pendaftaran (PDF),
         lalu bawa lembar ini ke sekolah.
         <span class="d-block small mt-1">Simpan nomor pendaftaran <strong>{{ $r->reg_number }}</strong> dan alamat halaman ini untuk memantau status lewat menu Cek Status.</span>
       </div>
@@ -66,7 +66,7 @@
       </div>
 
       <div class="d-flex flex-wrap gap-2 mt-3 no-print">
-        <button class="btn btn-navy" id="btnDownload" type="button"><i class="bi bi-download"></i> Download daftar ulang</button>
+        <button class="btn btn-navy" id="btnDownload" type="button"><i class="bi bi-download"></i> Download bukti pendaftaran</button>
         <a class="btn btn-outline-navy" href="{{ route('ppdb.status') }}">Cek status pendaftaran</a>
         <a class="btn btn-outline-navy" href="{{ route('ppdb') }}">Kembali ke halaman PPDB</a>
       </div>
@@ -92,7 +92,7 @@
         await Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
         await html2pdf().set({
           margin: 12,
-          filename: 'Daftar-Ulang-{{ $r->reg_number }}.pdf',
+          filename: 'Bukti-Pendaftaran-{{ str_replace(['/', '\\'], '-', $r->reg_number) }}.pdf',
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },

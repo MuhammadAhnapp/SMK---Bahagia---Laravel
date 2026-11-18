@@ -37,12 +37,12 @@ class Setting extends Model
         return ($v === null || $v === '') ? ($default ?? (static::DEFAULTS[$key] ?? null)) : $v;
     }
 
-    /** Tahun pada nomor pendaftaran = tahun terakhir pada "Tahun ajaran" (2026/2027 -> 2027). */
-    public static function regYear(): int
+    /** Bagian tahun pada nomor pendaftaran = seluruh "Tahun ajaran" (2027/2028 -> "2027/2028"). */
+    public static function regYear(): string
     {
         preg_match_all('/\d{4}/', (string) static::get('ppdb_year', ''), $m);
 
-        return $m[0] ? (int) end($m[0]) : (int) now()->year;
+        return $m[0] ? implode('/', $m[0]) : (string) now()->year;
     }
 
     /**
@@ -152,7 +152,7 @@ class Setting extends Model
         'school_mission' => ['Misi', 'textarea', 'Satu misi per baris'],
         'school_goals' => ['Tujuan pendidikan', 'textarea', 'Satu tujuan per baris'],
         'ppdb_open' => ['Pendaftaran online dibuka', 'checkbox', 'Hilangkan centang untuk menutup formulir pendaftaran'],
-        'ppdb_year' => ['Tahun ajaran', 'text', 'Contoh: 2026/2027. Tahun terakhir (2027) dipakai pada nomor pendaftaran, mis. PPDB-2027-0001'],
+        'ppdb_year' => ['Tahun ajaran', 'text', 'Contoh: 2026/2027. Seluruh tahun ajaran dipakai pada nomor pendaftaran, mis. PPDB-2027/2028-0001'],
         'receipt_title' => ['Judul lembar pendaftaran', 'text', 'Judul pada lembar yang di-download pendaftar'],
         'receipt_note' => ['Catatan di bawah lembar pendaftaran', 'textarea', 'Tulisan kecil di bagian bawah lembar'],
         'ppdb_requirements' => ['Syarat umum', 'textarea', 'Satu syarat per baris'],

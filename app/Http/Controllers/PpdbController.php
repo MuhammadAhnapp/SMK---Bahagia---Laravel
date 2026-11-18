@@ -131,7 +131,7 @@ class PpdbController extends Controller
                 'pindahan' => $pindahan,
                 'status' => Registration::STATUSES[0],
             ]);
-            // Nomor pendaftaran urut per tahun: PPDB-2027-0001, 0002, ... (tahun baru mulai dari 0001 lagi)
+            // Nomor pendaftaran urut per tahun: PPDB-2027/2028-0001, 0002, ... (tahun ajaran baru mulai dari 0001 lagi)
             $reg->update(['reg_number' => $this->nextRegNumber()]);
 
             foreach (array_keys(Registration::DOC_LABELS) as $type) {
